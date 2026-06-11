@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | CEO Table Resource Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple:       #9895D3;
+  --purple-deep:  #3C3489;
+  --purple-light: #EEEDFE;
+  --purple-mid:   #6B68B8;
+  --gold:         #D09963;
+  --gold-light:   #FAF3E8;
+  --gold-dark:    #A8742D;
+  --white:        #FFFFFF;
+  --off:          #F8F7FF;
+  --charcoal:     #2D2B3D;
+  --gray:         #6B6B8A;
+  --gray-light:   #E8E7F5;
+  --green:        #0F6E56;
+  --green-light:  #E1F5EE;
+  --font-d: 'Playfair Display', Georgia, serif;
+  --font-b: 'DM Sans', sans-serif;
+  --r: 12px;
+  --rs: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--off);color:var(--charcoal);line-height:1.65;}
+
+.top-bar{
+  position:sticky;top:0;z-index:200;
+  background:var(--purple-deep);
+  padding:0.7rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 20px rgba(60,52,137,0.35);
+}
+.tb-brand{font-family:var(--font-d);font-style:italic;color:var(--white);font-size:1rem;}
+.tb-brand span{color:var(--gold);}
+.tb-right{display:flex;align-items:center;gap:0.75rem;}
+.btn-pdf{
+  background:var(--gold);color:var(--purple-deep);border:none;border-radius:var(--rs);
+  padding:0.4rem 0.9rem;font-family:var(--font-b);font-size:0.75rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.35rem;
+}
+.btn-pdf:hover{background:var(--gold-dark);color:var(--white);}
+
+.hero{
+  background:linear-gradient(135deg,var(--purple-deep) 0%,var(--purple-mid) 65%,var(--purple) 100%);
+  padding:3rem 2rem 2.5rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:320px;height:320px;
+  background:radial-gradient(circle,rgba(208,153,99,0.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eye{font-size:0.68rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;}
+.hero h1{font-family:var(--font-d);font-style:italic;font-size:clamp(1.9rem,4vw,2.6rem);color:var(--white);line-height:1.2;margin-bottom:0.6rem;}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero-sub{font-size:0.9rem;color:rgba(255,255,255,0.72);max-width:500px;margin:0 auto 1.8rem;line-height:1.7;}
+.op-wrap{max-width:420px;margin:0 auto;}
+.op-row{display:flex;justify-content:space-between;font-size:0.72rem;color:rgba(255,255,255,0.6);margin-bottom:0.45rem;}
+.op-row strong{color:var(--gold);}
+.op-track{height:5px;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden;}
+.op-fill{height:100%;background:linear-gradient(90deg,var(--gold),#F0C080);border-radius:10px;transition:width 0.5s ease;width:0%;}
+
+.container{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+
+.res-card{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--gray-light);
+  box-shadow:0 2px 12px rgba(60,52,137,0.06);
+  margin-bottom:2rem;overflow:hidden;
+}
+.res-card-header{
+  background:var(--purple-light);
+  padding:1.1rem 1.5rem;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  border-bottom:1px solid var(--gray-light);
+}
+.rch-eyebrow{font-size:0.63rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--purple);margin-bottom:4px;}
+.rch-title{font-family:var(--font-d);font-size:1.2rem;font-weight:600;color:var(--purple-deep);}
+.rch-desc{font-size:0.82rem;color:var(--gray);margin-top:4px;line-height:1.5;}
+.rch-tag{
+  flex-shrink:0;font-size:0.63rem;font-weight:600;
+  padding:3px 10px;border-radius:20px;
+  background:var(--green-light);color:var(--green);
+  letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;
+  margin-top:2px;
+}
+.sec-bar{
+  background:var(--purple-light);padding:0.55rem 1.5rem;
+  font-size:0.65rem;font-weight:600;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--purple-deep);
+  border-top:1px solid var(--gray-light);
+}
+.res-body{padding:1.5rem;}
+.callout{
+  border:1.5px solid var(--gold);border-radius:var(--rs);
+  background:var(--gold-light);padding:1rem 1.25rem;margin-bottom:1.25rem;
+}
+.callout-label{font-size:0.63rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px;}
+.callout p{font-size:0.85rem;color:var(--gold-dark);line-height:1.6;}
+.quote{
+  background:var(--purple-deep);border-radius:var(--rs);
+  padding:1.1rem 1.4rem;margin-bottom:1.25rem;
+}
+.quote p{font-family:var(--font-d);font-style:italic;color:var(--white);font-size:0.95rem;line-height:1.6;}
+.quote-attr{margin-top:0.5rem;font-size:0.68rem;color:var(--gold);font-weight:600;letter-spacing:0.05em;}
+.check-list{display:flex;flex-direction:column;gap:0;}
+.check-row{
+  display:flex;align-items:flex-start;gap:0.85rem;
+  padding:0.75rem 0;border-bottom:1px solid var(--gray-light);
+}
+.check-row:last-child{border-bottom:none;}
+.check-row input[type=checkbox]{display:none;}
+.check-box{
+  width:20px;height:20px;border:2px solid var(--purple);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;flex-shrink:0;margin-top:2px;
+  background:var(--white);
+}
+input[type=checkbox]:checked+.check-box{background:var(--purple);border-color:var(--purple);}
+input[type=checkbox]:checked+.check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700;}
+.check-label{flex:1;}
+.cl-main{font-size:0.88rem;font-weight:500;color:var(--charcoal);margin-bottom:2px;}
+.cl-sub{font-size:0.78rem;color:var(--gray);line-height:1.5;}
+.cl-sub.action{color:var(--purple-deep);font-style:italic;}
+.field-group{margin-bottom:1.1rem;}
+.field-label{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple);margin-bottom:0.4rem;display:block;}
+.field-input{
+  width:100%;border:1.5px solid var(--gray-light);border-radius:var(--rs);
+  padding:0.6rem 0.85rem;font-family:var(--font-b);font-size:0.85rem;
+  color:var(--charcoal);background:var(--off);outline:none;transition:all 0.2s;
+}
+.field-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(152,149,211,0.15);background:var(--white);}
+.field-input::placeholder{color:#B0AECF;}
+textarea.field-input{resize:vertical;min-height:52px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  background:var(--green);color:var(--white);
+  font-size:0.78rem;font-weight:600;padding:0.6rem 1.2rem;
+  border-radius:20px;opacity:0;transform:translateY(8px);
+  transition:all 0.3s;pointer-events:none;z-index:999;
+}
+.toast.show{opacity:1;transform:translateY(0);}
+
+footer{
+  background:var(--purple-deep);text-align:center;
+  padding:1.25rem;font-size:0.7rem;color:rgba(255,255,255,0.45);
+  letter-spacing:0.05em;
+}
+footer a{color:var(--gold);text-decoration:none;}
+
+@media print{
+  .top-bar,.btn-pdf,.toast,footer{display:none!important;}
+  .hero{background:var(--purple-deep)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+@media(max-width:580px){
+  .two-col{grid-template-columns:1fr;}
+  .container{padding:1.5rem 1rem 3rem;}
+  .top-bar{padding:0.6rem 1rem;}
+  .btn-pdf span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="tb-brand">Consulting with <span>AJR</span></div>
+  <div class="tb-right">
+    <button class="btn-pdf" onclick="window.print()">⬇ <span>Save PDF</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eye">CEO Table Membership · Resource Library</div>
+  <h1><em>Start Here.</em><br>Everything you need<br>for your first 7 days.</h1>
+  <p class="hero-sub">Before you explore the rest of the library, this section has everything you need to get oriented, get intentional, and get your first win inside the CEO Table.</p>
+  <div class="op-wrap">
+    <div class="op-row"><span>Resource 01 of 05</span><strong>Welcome</strong></div>
+    <div class="op-track"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="res-card">
+    <div class="res-card-header">
+      <div class="rch-left">
+        <div class="rch-eyebrow">Resource 01 · Start Here</div>
+        <div class="rch-title">Welcome to the CEO Table</div>
+        <div class="rch-desc">Your orientation guide — read this before anything else.</div>
+      </div>
+      <div class="rch-tag">Launch Day</div>
+    </div>
+
+    <div class="res-body">
+      <div class="quote">
+        <p>"You did not just buy a membership. You made a decision about the kind of CEO you are becoming. That decision starts right here, right now — and I am honored to be in your corner."</p>
+        <div class="quote-attr">— Aliya Johnson-Roberts, Founder · AJR Consulting</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">Before you scroll anywhere else</div>
+        <p>Watch the Welcome Video from Aliya first — it's pinned in the Start Here section of the community. Everything in this library makes more sense after you've seen it. 2–3 minutes. It will set the tone for everything.</p>
+      </div>
+
+      <div class="sec-bar" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">About this membership</div>
+
+      <div class="field-group">
+        <label class="field-label">My name and my program</label>
+        <input class="field-input" type="text" placeholder="e.g. Kim — Sunshine Learning Center, Philadelphia PA" data-key="w-name">
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">How many children I serve</label>
+          <input class="field-input" type="text" placeholder="e.g. 42 enrolled, 60 licensed" data-key="w-enrollment">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Years I've been open</label>
+          <input class="field-input" type="text" placeholder="e.g. 6 years" data-key="w-years">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">The one thing I most want to build or fix in the next 90 days</label>
+        <textarea class="field-input" placeholder="Be specific. Not 'grow my enrollment' — try 'build a waitlist system that fills spots within 2 weeks of a vacancy.'" data-key="w-goal"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">What made me say yes to the CEO Table</label>
+        <textarea class="field-input" placeholder="Write it down while it's fresh. This is your 'why' — you'll want it when things get hard." data-key="w-why"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">My commitment to myself as a founding member</label>
+        <textarea class="field-input" placeholder="What will you commit to showing up for? e.g. 'I will attend every live session and complete at least one resource per week.'" data-key="w-commitment"></textarea>
+      </div>
+
+      <div class="sec-bar" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Complete your welcome checklist</div>
+
+      <div class="check-list">
+        <div class="check-row">
+          <input type="checkbox" id="w1" onchange="save();updateProgress()"><label class="check-box" for="w1"></label>
+          <div class="check-label">
+            <div class="cl-main">Watched Aliya's Welcome Video</div>
+            <div class="cl-sub">Pinned at the top of the Start Here section in the community.</div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="w2" onchange="save();updateProgress()"><label class="check-box" for="w2"></label>
+          <div class="check-label">
+            <div class="cl-main">Downloaded the Kajabi app on my phone</div>
+            <div class="cl-sub">Search "Kajabi" in the App Store or Google Play. Log in with the same email you used to join.</div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="w3" onchange="save();updateProgress()"><label class="check-box" for="w3"></label>
+          <div class="check-label">
+            <div class="cl-main">Introduced myself in the Community Feed</div>
+            <div class="cl-sub action">Post your name, program, and that ONE thing you want to build. Aliya personally welcomes every new member.</div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="w4" onchange="save();updateProgress()"><label class="check-box" for="w4"></label>
+          <div class="check-label">
+            <div class="cl-main">Filled out this Welcome Guide above</div>
+            <div class="cl-sub">Your why, your goal, and your commitment. It's yours — saved right here.</div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="w5" onchange="save();updateProgress()"><label class="check-box" for="w5"></label>
+          <div class="check-label">
+            <div class="cl-main">Moved to the First 7 Days Checklist tab</div>
+            <div class="cl-sub action">Click "First 7 Days" in the navigation above to see exactly what to do this week.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Childcare CEO Table Membership &nbsp;·&nbsp; <a href="https://consultingwithajr.com">consultingwithajr.com</a> &nbsp;·&nbsp; © 2026 AJR Consulting. All rights reserved.
+</footer>
+
+<div class="toast" id="toast">✓ &nbsp;Progress saved</div>
+
+<script>
+const STORE_KEY = 'ajr-welcome';
+
+function updateProgress(){
+  const ids = ['w1','w2','w3','w4','w5'];
+  let done = ids.filter(id=>{ const el=document.getElementById(id); return el&&el.checked; }).length;
+  document.getElementById('op-fill').style.width=(done/ids.length*100)+'%';
+}
+
+let saveTimer;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    const state = {};
+    document.querySelectorAll('input[type=checkbox]').forEach(cb=>{ state[cb.id]=cb.checked; });
+    document.querySelectorAll('[data-key]').forEach(el=>{ state[el.dataset.key]=el.value; });
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    showToast();
+  }, 500);
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const s = JSON.parse(raw);
+    Object.entries(s).forEach(([k,v])=>{
+      const cb = document.getElementById(k);
+      if(cb && cb.type==='checkbox'){ cb.checked=v; return; }
+      const el = document.querySelector(`[data-key="${k}"]`);
+      if(el) el.value=v;
+    });
+    updateProgress();
+  }catch(e){}
+}
+
+function showToast(){
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+document.querySelectorAll('input[type=text],textarea').forEach(el=>el.addEventListener('input', save));
+document.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change', save));
+
+load();
+</script>
+</body>
+</html>
